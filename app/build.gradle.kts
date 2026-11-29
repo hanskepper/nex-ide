@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.app"
+    namespace = "com.nexide"
     compileSdk = 36
 
     defaultConfig {
