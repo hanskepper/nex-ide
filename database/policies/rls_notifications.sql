@@ -1,1 +1,1 @@
- 
+CREATE POLICY "Users can manage own notifications" ON public.notifications FOR ALL USING (auth.uid() = user_id);

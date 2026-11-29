@@ -1,1 +1,1 @@
- 
+CREATE POLICY "Users can view own runners" ON public.runners FOR SELECT USING (auth.uid() = owner_id);

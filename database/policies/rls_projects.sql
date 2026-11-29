@@ -1,1 +1,1 @@
- 
+CREATE POLICY "Users can manage own projects" ON public.projects FOR ALL USING (auth.uid() = owner_id);

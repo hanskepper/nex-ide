@@ -1,1 +1,9 @@
- 
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="midnight_navy">#0B1726</color>
+    <color name="electric_blue">#168BCE</color>
+    <color name="cyber_cyan">#55C8FF</color>
+    <color name="editor_background">#1E1E1E</color>
+    <color name="editor_surface">#252526</color>
+    <color name="editor_text">#D4D4D4</color>
+</resources>

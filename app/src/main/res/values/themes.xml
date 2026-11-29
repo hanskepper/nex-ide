@@ -1,1 +1,8 @@
- 
+<resources>
+    <style name="Theme.NexIDE" parent="android:Theme.Material.Light.NoActionBar">
+    </style>
+
+    <style name="Theme.NexIDE.Splash" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/midnight_navy</item>
+    </style>
+</resources>

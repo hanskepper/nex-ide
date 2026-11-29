@@ -1,1 +1,8 @@
- 
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="project_types">
+        <item>Kotlin Compose</item>
+        <item>Kotlin XML</item>
+        <item>Java XML</item>
+    </string-array>
+</resources>
