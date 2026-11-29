@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "478508814807",
+    "project_id": "nex-ide-2c24b",
+    "storage_bucket": "nex-ide-2c24b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:478508814807:android:a18baf62a061dba9ef7b92",
+        "android_client_info": {
+          "package_name": "com.nexide"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATDdm44OgrW7AfVQV-ChehKuApJFTbAws"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
