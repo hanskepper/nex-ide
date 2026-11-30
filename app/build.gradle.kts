@@ -68,4 +68,10 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+// Corrige l'erreur de SyncWorker
+implementation("androidx.work:work-runtime-ktx:2.9.0")
+
+// Corrige l'erreur de AuthRepository (Supabase Auth)
+implementation("io.github.jan-tennert.supabase:gotrue-kt:2.0.0")
 }
+
