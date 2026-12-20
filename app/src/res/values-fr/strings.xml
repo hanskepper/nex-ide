@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NEX IDE</string>
+    <string name="tagline">IDE Android-first, cloud-native</string>
+    <string name="loading">Chargement…</string>
+    <string name="error_generic">Une erreur est survenue</string>
+    <string name="error_network">Pas de connexion internet</string>
+    <string name="error_auth">Échec de l\'authentification</string>
+    <string name="success">Succès</string>
+    <string name="cancel">Annuler</string>
+    <string name="confirm">Confirmer</string>
+    <string name="save">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="retry">Réessayer</string>
+    <string name="sign_in">Se connecter</string>
+    <string name="sign_up">S\'inscrire</string>
+    <string name="sign_out">Se déconnecter</string>
+    <string name="email">Email</string>
+    <string name="password">Mot de passe</string>
+    <string name="dashboard">Tableau de bord</string>
+    <string name="projects">Projets</string>
+    <string name="build">Build</string>
+    <string name="settings">Paramètres</string>
+    <string name="editor">Éditeur</string>
+</resources>
