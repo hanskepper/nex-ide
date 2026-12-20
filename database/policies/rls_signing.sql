@@ -1,1 +1,0 @@
-CREATE POLICY "Users can manage own signing keys" ON public.signing_keys FOR ALL USING (auth.uid() = owner_id);

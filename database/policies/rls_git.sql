@@ -1,1 +1,0 @@
-CREATE POLICY "Users can manage own git connections" ON public.git_connections FOR ALL USING (auth.uid() = user_id);

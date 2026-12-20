@@ -1,1 +1,0 @@
-CREATE POLICY "Users can manage own devices" ON public.devices FOR ALL USING (auth.uid() = user_id);

@@ -1,8 +1,0 @@
-{
-  "base": "vs",
-  "inherit": true,
-  "rules": [],
-  "colors": {
-    "editor.background": "#FFFFFF"
-  }
-}
