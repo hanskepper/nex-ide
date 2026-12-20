@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="NexButton" parent="android:Widget.Material.Button">
+        <item name="android:backgroundTint">@color/electric_blue</item>
+        <item name="android:textColor">@color/on_surface</item>
+    </style>
+    <style name="NexCard" parent="android:Widget.Material.CardView">
+        <item name="android:background">@color/surface_dark</item>
+    </style>
+</resources>
