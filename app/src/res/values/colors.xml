@@ -7,4 +7,6 @@
     <color name="on_surface">#E3F2FD</color>
     <color name="error_red">#EF5350</color>
     <color name="success_green">#4CAF50</color>
+    <color name="warning_amber">#FFA726</color>
+    <color name="transparent">#00000000</color>
 </resources>
