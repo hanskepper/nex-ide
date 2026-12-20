@@ -1,22 +1,15 @@
-import express, { Request, Response } from 'express';
+// ============================================================
+// NEX IDE - Index (point d'entrée Vercel)
+// ============================================================
 
-const app = express();
-
-app.use(express.json());
-
-app.get('/healthz', (_req: Request, res: Response) => {
-  res.json({
-    status: 'ok',
-    service: 'nex-ide-backend',
-    timestamp: new Date().toISOString(),
-  });
-});
+import app from './app.js';
+import { logger } from './utils/Utils.js';
 
 const PORT = process.env.PORT || 3000;
 
 if (process.env.VERCEL !== '1') {
   app.listen(PORT, () => {
-    console.log(`Backend running on http://localhost:${PORT}`);
+    logger.info(`NEX IDE backend running on http://localhost:${PORT}`);
   });
 }
 
