@@ -14,9 +14,11 @@ class StorageApis(private val supabase: SupabaseClient) {
     ): String? {
         val path = "$userId/$projectId/$fileName"
         return try {
-            supabase.storage.from("nex-projects").upload(path, data) {
+            supabase.storage.from("nex-projects").upload(
+                path = path,
+                data = data,
                 upsert = true
-            }
+            )
             path
         } catch (e: Exception) {
             null
@@ -59,9 +61,11 @@ class StorageApis(private val supabase: SupabaseClient) {
     ): String? {
         val path = "$userId/$fileName"
         return try {
-            supabase.storage.from("nex-avatars").upload(path, data) {
+            supabase.storage.from("nex-avatars").upload(
+                path = path,
+                data = data,
                 upsert = true
-            }
+            )
             path
         } catch (e: Exception) {
             null
