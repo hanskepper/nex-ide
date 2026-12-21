@@ -2,6 +2,7 @@ package com.nexide.data.remote
 
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.storage.storage
+import kotlin.time.Duration.Companion.seconds
 
 class StorageApis(private val supabase: SupabaseClient) {
 
@@ -45,7 +46,7 @@ class StorageApis(private val supabase: SupabaseClient) {
     ): String? {
         return try {
             supabase.storage.from("nex-artifacts")
-                .createSignedUrl(path, expiresInSeconds)
+                .createSignedUrl(path, expiresInSeconds.seconds)
         } catch (e: Exception) {
             null
         }
