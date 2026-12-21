@@ -18,7 +18,7 @@
             android:id="@+id/btn_back"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/cancel"
             android:src="@drawable/ic_delete"
             android:tint="@color/on_surface" />
@@ -38,7 +38,7 @@
             android:id="@+id/btn_save"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/save"
             android:src="@drawable/ic_download"
             android:tint="@color/cyber_cyan" />
@@ -47,7 +47,7 @@
             android:id="@+id/btn_build"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/build"
             android:src="@drawable/ic_play"
             android:tint="@color/success_green" />
