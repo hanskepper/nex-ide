@@ -15,6 +15,9 @@ import com.nexide.data.model.SyncOp
 import com.nexide.data.model.User
 import com.nexide.data.remote.StorageApis
 import com.nexide.data.remote.SupabaseApis
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.gotrue.auth
+import io.github.jan.supabase.gotrue.providers.builtin.Email
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -120,4 +123,68 @@ class ArtifactRepository @Inject constructor(
         artifactDao.observeByBuild(buildId).map { it.map { e -> e.toDomain() } }
 
     suspend fun signedUrl(path: String): String? = storage.createArtifactSignedUrl(path)
+}
+
+@Singleton
+class AuthRepository @Inject constructor(
+    private val supabase: SupabaseClient,
+    private val userRepository: UserRepository
+) {
+
+    val isSignedIn: Boolean
+        get() = supabase.auth.currentSessionOrNull() != null
+
+    val currentUserId: String?
+        get() = supabase.auth.currentUserOrNull()?.id
+
+    suspend fun signInWithEmail(email: String, password: String): Result<User> {
+        return try {
+            supabase.auth.signInWith(Email) {
+                this.email = email
+                this.password = password
+            }
+            val userId = supabase.auth.currentUserOrNull()?.id
+                ?: return Result.failure(Exception("No user id after sign in"))
+            val user = userRepository.refresh(userId)
+                ?: User(id = userId, email = email)
+            Result.success(user)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun signUpWithEmail(email: String, password: String): Result<User> {
+        return try {
+            supabase.auth.signUpWith(Email) {
+                this.email = email
+                this.password = password
+            }
+            val userId = supabase.auth.currentUserOrNull()?.id
+                ?: return Result.failure(Exception("No user id after sign up"))
+            val user = userRepository.refresh(userId)
+                ?: User(id = userId, email = email)
+            Result.success(user)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun signOut(): Result<Unit> {
+        return try {
+            supabase.auth.signOut()
+            userRepository.clear()
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun resetPassword(email: String): Result<Unit> {
+        return try {
+            supabase.auth.resetPasswordForEmail(email)
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }
