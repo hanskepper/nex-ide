@@ -1,19 +1,20 @@
 package com.nexide.data.repository
 
-import com.nexide.data.local.ProjectDao
-import com.nexide.data.local.FileDao
 import com.nexide.data.local.BuildDao
+import com.nexide.data.local.FileDao
+import com.nexide.data.local.ProjectDao
 import com.nexide.data.mapper.toDomain
+import com.nexide.data.mapper.toDto
 import com.nexide.data.mapper.toEntity
 import com.nexide.data.model.Build
 import com.nexide.data.model.NexFile
 import com.nexide.data.model.Project
 import com.nexide.data.remote.BuildDto
-import com.nexide.data.remote.FileDto
-import com.nexide.data.remote.ProjectDto
 import com.nexide.data.remote.SupabaseApis
+import com.nexide.utils.DateUtils
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -94,12 +95,12 @@ class BuildRepository @Inject constructor(
 
     suspend fun create(projectId: String, buildType: String, userId: String): Build {
         val dto = BuildDto(
-            id = java.util.UUID.randomUUID().toString(),
+            id = UUID.randomUUID().toString(),
             project_id = projectId,
             build_type = buildType,
             status = "QUEUED",
             triggered_by = userId,
-            created_at = com.nexide.utils.DateUtils.nowIso(),
+            created_at = DateUtils.nowIso(),
             completed_at = null
         )
         val created = api.createBuild(dto)
@@ -111,7 +112,7 @@ class BuildRepository @Inject constructor(
     suspend fun updateStatus(buildId: String, status: String) {
         api.updateBuildStatus(buildId, status)
         val completedAt = if (status == "COMPLETED" || status == "FAILED" || status == "CANCELLED") {
-            com.nexide.utils.DateUtils.nowIso()
+            DateUtils.nowIso()
         } else null
         buildDao.updateStatus(buildId, status, completedAt)
     }
