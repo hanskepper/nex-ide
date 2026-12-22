@@ -1,44 +1,47 @@
 package com.nexide.ui.components
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nexide.ui.theme.ElectricBlue
 import com.nexide.ui.theme.OnSurface
-import com.nexide.ui.theme.SurfaceDark
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun NexBottomSheet(
-    title: String,
-    onDismiss: () -> Unit,
-    content: @Composable () -> Unit
+fun NexButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    loading: Boolean = false,
+    color: Color = ElectricBlue
 ) {
-    val sheetState = rememberModalBottomSheetState()
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = SurfaceDark
+    Button(
+        onClick = onClick,
+        modifier = modifier
+            .fillMaxWidth()
+            .height(48.dp),
+        enabled = enabled && !loading,
+        shape = RoundedCornerShape(12.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = color,
+            contentColor = OnSurface,
+            disabledContainerColor = color.copy(alpha = 0.5f),
+            disabledContentColor = OnSurface.copy(alpha = 0.5f)
+        )
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        ) {
-            Text(
-                text = title,
-                color = OnSurface,
-                fontSize = 18.sp,
-                modifier = Modifier.padding(bottom = 12.dp)
-            )
-            content()
-        }
+        Text(
+            text = if (loading) "Loading…" else text,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
