@@ -6,6 +6,7 @@ import com.nexide.data.local.NotificationDao
 import com.nexide.data.local.SyncOpDao
 import com.nexide.data.local.UserDao
 import com.nexide.data.mapper.toDomain
+import com.nexide.data.mapper.toDto
 import com.nexide.data.mapper.toEntity
 import com.nexide.data.model.Artifact
 import com.nexide.data.model.BuildLog
