@@ -10,6 +10,7 @@ import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
+import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
 @Module
@@ -28,9 +29,9 @@ object NetworkModule {
         }
         engine {
             config {
-                connectTimeout(Constants.NETWORK_TIMEOUT_SECONDS.toInt(), java.util.concurrent.TimeUnit.SECONDS)
-                readTimeout(Constants.NETWORK_TIMEOUT_SECONDS.toInt(), java.util.concurrent.TimeUnit.SECONDS)
-                writeTimeout(Constants.NETWORK_TIMEOUT_SECONDS.toInt(), java.util.concurrent.TimeUnit.SECONDS)
+                connectTimeout(Constants.NETWORK_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                readTimeout(Constants.NETWORK_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                writeTimeout(Constants.NETWORK_TIMEOUT_SECONDS, TimeUnit.SECONDS)
             }
         }
     }
