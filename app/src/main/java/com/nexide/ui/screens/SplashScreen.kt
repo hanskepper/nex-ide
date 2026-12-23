@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,13 +37,12 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun SplashScreen(navController: NavHostController) {
-    val alpha = remember { Animatable(0f) }
+    val fadeAlpha = remember { Animatable(0f) }
     val scale = remember { Animatable(0.8f) }
     val slideY = remember { Animatable(40f) }
 
     LaunchedEffect(Unit) {
-        // Animation d'entrée : fade in + scale up + slide up
-        alpha.animateTo(1f, tween(800, easing = FastOutSlowInEasing))
+        fadeAlpha.animateTo(1f, tween(800, easing = FastOutSlowInEasing))
     }
 
     LaunchedEffect(Unit) {
@@ -64,7 +65,6 @@ fun SplashScreen(navController: NavHostController) {
             .fillMaxSize()
             .background(MidnightNavy)
     ) {
-        // Image de fond avec effet de scale
         Image(
             painter = painterResource(id = R.drawable.splash_bg),
             contentDescription = "NEX IDE",
@@ -77,7 +77,6 @@ fun SplashScreen(navController: NavHostController) {
                 }
         )
 
-        // Overlay gradient pour la lisibilité
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -92,13 +91,12 @@ fun SplashScreen(navController: NavHostController) {
                 )
         )
 
-        // Contenu texte animé
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 80.dp, start = 24.dp, end = 24.dp)
                 .graphicsLayer {
-                    this.alpha = alpha.value
+                    alpha = fadeAlpha.value
                     translationY = slideY.value
                 },
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -118,17 +116,18 @@ fun SplashScreen(navController: NavHostController) {
             )
         }
 
-        // Barre de progression élégante en bas
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 32.dp)
-                .graphicsLayer { alpha = alpha.value }
+                .graphicsLayer { alpha = fadeAlpha.value }
         ) {
-            androidx.compose.material3.LinearProgressIndicator(
+            LinearProgressIndicator(
                 color = ElectricBlue,
                 trackColor = ElectricBlue.copy(alpha = 0.2f),
-                modifier = Modifier.padding(horizontal = 64.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 64.dp)
             )
         }
     }
